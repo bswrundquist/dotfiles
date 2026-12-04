@@ -71,6 +71,8 @@
       "kingfisher"
       "ffmpeg"
       "imagemagick"
+      "herdr"
+      "htop"
       "lazygit"
       "nvm"
       "podman"
@@ -81,6 +83,8 @@
 
     # `brew install --cask`
     casks = [
+      "claude-code"
+      "codex"
       "docker-desktop"
 	    "1password"
 	    "1password-cli"

@@ -8,6 +8,7 @@
     ./git.nix
     ./ghostty.nix
     ./haskell.nix
+    ./herdr.nix
     ./home.nix
     ./karabiner.nix
     ./kitty.nix

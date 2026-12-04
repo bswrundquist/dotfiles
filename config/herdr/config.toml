@@ -1,0 +1,105 @@
+onboarding = false
+
+[keys]
+prefix = "ctrl+a"
+split_vertical = 'prefix+\'
+split_horizontal = "prefix+minus"
+
+focus_pane_left = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down = ["prefix+j", "ctrl+alt+j"]
+focus_pane_up = ["prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+l", "ctrl+alt+l"]
+
+previous_tab = "ctrl+alt+["
+next_tab = "ctrl+alt+]"
+
+new_tab = ""
+
+zoom = "ctrl+alt+z"
+goto = "ctrl+alt+g"
+
+toggle_sidebar = "prefix+b"
+workspace_picker = "ctrl+alt+w"
+
+[[keys.command]]
+key = "prefix+c"
+type = "shell"
+command = 'bash "$HOME/.config/herdr/new-agent-tab.sh" codex'
+description = "New Codex tab"
+
+[[keys.command]]
+key = "ctrl+alt+c"
+type = "shell"
+command = 'bash "$HOME/.config/herdr/new-agent-tab.sh" codex'
+description = "New Codex tab"
+
+[[keys.command]]
+key = "prefix+shift+c"
+type = "shell"
+command = 'bash "$HOME/.config/herdr/new-agent-tab.sh" claude'
+description = "New Claude tab"
+
+[[keys.command]]
+key = "ctrl+alt+shift+c"
+type = "shell"
+command = 'bash "$HOME/.config/herdr/new-agent-tab.sh" claude'
+description = "New Claude tab"
+
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = 'python3 "$HOME/.config/herdr/find-target.py" goto'
+description = "Go to pane"
+width = "90%"
+height = "75%"
+
+[[keys.command]]
+key = "prefix+w"
+type = "popup"
+command = 'python3 "$HOME/.config/herdr/find-target.py" workspaces'
+description = "Find workspace"
+width = "90%"
+height = "75%"
+
+[[keys.command]]
+key = "prefix+a"
+type = "popup"
+command = 'python3 "$HOME/.config/herdr/find-target.py" agents'
+description = "Find agent"
+width = "90%"
+height = "75%"
+
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "lazygit"
+description = "Open Git"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+alt+t"
+type = "popup"
+command = "htop"
+description = "System monitor"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+alt+s"
+type = "popup"
+command = "exec \"${SHELL:-sh}\""
+description = "Scratch terminal"
+width = "80%"
+height = "80%"
+
+[ui]
+sidebar_collapsed_mode = "hidden"
+
+[ui.sidebar.spaces]
+row_gap = 0
+rows = [["state_icon", "workspace"]]
+
+[ui.sidebar.agents]
+row_gap = 0
+rows = [["state_icon", "agent", "tab"]]
