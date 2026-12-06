@@ -28,7 +28,7 @@ def rows(snapshot, mode):
     for pane in snapshot["agents" if mode == "agents" else "panes"]:
         fields = [
             spaces.get(pane["workspace_id"]), tabs.get(pane["tab_id"]),
-            pane.get("agent") or "shell", pane.get("agent_status") if pane.get("agent") else "",
+            pane.get("name"), pane.get("agent") or "shell", pane.get("agent_status") if pane.get("agent") else "",
             pane.get("label"), pane.get("terminal_title_stripped"), pane.get("foreground_cwd"),
         ]
         yield pane["pane_id"], "  ·  ".join(field for field in fields if field)
