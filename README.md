@@ -6,17 +6,26 @@ Apply the dotfiles from the repository root.
 make switch
 ```
 
-## Keyboard shortcuts
+## Shortcuts
 
 `+` means hold keys together. Spaces mean press keys in sequence. For example,
 `Ctrl+A Shift+C` means press Ctrl+A, release, then press Shift+C. In the
-Neovim and Emacs rows, `Space` means the space bar.
+Neovim and Emacs rows, `Space` means the space bar. For shell commands, type the command at the Zsh prompt and press Enter.
 
-| Tool or mode | Action | Keys |
+| Tool or mode | Action | Shortcut |
 | --- | --- | --- |
+| Herdr | Jump to workspace 1–9 | Hold `Ctrl+Option` and press the workspace number |
+| Herdr | Find a workspace by name | `Ctrl+A w`, type to filter, then `Enter` |
+| Herdr | Show or hide the left sidebar with agents from every workspace | `Ctrl+A b` |
+| Herdr | Focus the next or previous agent across workspaces | `Ctrl+Option+N` (next), `Ctrl+Option+P` (previous) |
+| Herdr | Find an agent by name | `Ctrl+A a`, type to filter, then `Enter` |
+| Herdr | Rename the focused pane | `Ctrl+A Shift+P`, type a name, then `Enter` |
+| Herdr | Rename the current workspace | `Ctrl+A Shift+W`, type a name, then `Enter` |
+| Herdr | Rename the agent in the focused pane | `Ctrl+A Shift+A`, type a name, then `Enter` |
+| Herdr | Toggle between the two most recently focused panes, including across workspaces | `Ctrl+A p` |
+| Herdr | Find a pane | `Ctrl+A g` |
 | Herdr | Open Codex above a shell in the current directory | `Ctrl+A c` or `Ctrl+Alt+C` |
 | Herdr | Open Claude Code above a shell in the current directory | `Ctrl+A Shift+C` or `Ctrl+Alt+Shift+C` |
-| Herdr | Find an agent, pane, or workspace | `Ctrl+A a` (agent), `Ctrl+A g` (pane), `Ctrl+A w` (workspace) |
 | Herdr finder | Move through matches, jump, or cancel | `Ctrl+J` (down), `Ctrl+K` (up), `Enter` (jump), `Esc` (cancel) |
 | Herdr or tmux | Split the current pane | `Ctrl+A \` (side by side), `Ctrl+A -` (stacked) |
 | Herdr | Focus an adjacent pane | `Ctrl+A h` (left), `Ctrl+A j` (down), `Ctrl+A k` (up), `Ctrl+A l` (right) |
@@ -35,26 +44,18 @@ Neovim and Emacs rows, `Space` means the space bar.
 | Emacs, Evil normal mode | Switch projects or open a terminal | `Space p w` (projects), `Space p v` (vterm) |
 | Zsh prompt | Recall history entries containing the text you’ve typed | `↑` or `Ctrl+J` (older), `↓` or `Ctrl+K` (newer) |
 | Zsh prompt | Move forward one word | `Ctrl+F` |
-
-## Command shortcuts
-
-Type these at the Zsh prompt and press Enter.
-
-| Tool | Shortcut | Action |
-| --- | --- | --- |
-| Git | `gs` | Show working tree status. |
-| Lazygit | `lg` | Open the Git UI. |
-| Neovim | `v <file>` | Edit a file. |
-| ripgrep and fzf | `sp <pattern>` | Preview matching lines and open the selected match in your editor. |
-| Docker Compose | `dc ps` | List containers in the current Compose project. |
-| Kubernetes | `kgpo`, `kgs`, `kgn` | List pods, services, or nodes, respectively. |
+| Git (shell) | Show working tree status | `gs` |
+| Lazygit (shell) | Open the Git UI | `lg` |
+| Neovim (shell) | Edit a file | `v <file>` |
+| ripgrep and fzf (shell) | Preview matching lines and open the selected match in your editor | `sp <pattern>` |
+| Docker Compose (shell) | List containers in the current Compose project | `dc ps` |
+| Kubernetes (shell) | List pods, services, or nodes, respectively | `kgpo`, `kgs`, `kgn` |
 
 ## Herdr setup
 
 Edit keybindings and helpers in `config/herdr/`, then run `make switch`.
 
-To restore the Space-Scoped Agents plugin on a new machine, run this once after installation.
+The left sidebar lists agents from every workspace in priority order. Each row includes the workspace name. Use `Ctrl+Option+N` and `Ctrl+Option+P` to move through the list.
 
-```bash
-herdr plugin install ShankyJS/herdr-space-scoped-agents --ref 71e8cd9c97ae2eb81808c49dc801045191891224
-```
+Agent names must start with a lowercase letter and contain 1–32 characters.
+Use lowercase letters, digits, hyphens, or underscores, as in `code-review`.
