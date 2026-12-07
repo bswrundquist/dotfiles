@@ -53,7 +53,16 @@ Neovim and Emacs rows, `Space` means the space bar. For shell commands, type the
 
 ## Herdr setup
 
-Edit keybindings and helpers in `config/herdr/`, then run `make switch`.
+On a configured Mac with Nix and Homebrew, run `git pull` and `make switch`
+from the repository root. The switch installs Herdr and Codex, applies the
+keybindings and helpers from `config/herdr/`, and enables the worktree plugin.
+The default Herdr session reloads its configuration if it is running.
+
+Creating or opening a worktree in Herdr starts Codex above a terminal in the
+checkout root. The tab and Codex pane show the Git branch name (or the short
+commit ID for a detached HEAD). Opening the same workspace again preserves its layout.
+When finished, choose **Delete worktree checkout…** on the worktree's sidebar row
+to close its panes and remove the checkout. Git keeps the branch.
 
 The left sidebar lists agents from every workspace in priority order. Each row includes the workspace name. Use `Ctrl+Option+N` and `Ctrl+Option+P` to move through the list.
 
