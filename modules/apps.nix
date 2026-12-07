@@ -47,8 +47,8 @@
 
     onActivation = {
       autoUpdate = true;
-      # 'zap': uninstalls all formulae(and related files) not listed here.
-      cleanup = "uninstall";
+      # Each Mac can also keep Homebrew packages outside this Brewfile.
+      cleanup = "none";
       upgrade = true;
     };
 
